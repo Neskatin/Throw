@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Description>Provides the GenerateThrowHelpers attribute for generating strongly typed guard-style throw helper methods on custom exception types.</Description>
+  </PropertyGroup>
+
+</Project>

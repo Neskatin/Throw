@@ -1,22 +1,37 @@
-# Change Log - Blueprint.Dotnet
+# Change Log - SecureHive.Throw
 
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [Unreleased] - yyyy-mm-dd
-
-Here we write upgrading notes for brands. It's a team effort to make them as
-straightforward as possible.
-
-### Added
-
-- [PROJECTNAME-XXXX](http://tickets.projectname.com/browse/PROJECTNAME-XXXX)
-  MINOR Ticket title goes here.
-- [PROJECTNAME-YYYY](http://tickets.projectname.com/browse/PROJECTNAME-YYYY)
-  PATCH Ticket title goes here.
+## [Unreleased]
 
 ### Changed
 
-### Fixed
+- Moved the repository to GitHub and the packages to GitHub Packages.
+
+## [1.0.0] - 2026-06-17
+
+### Added
+
+- Initial release of `SecureHive.Throw`, including the `[GenerateThrowHelpers]` attribute for marking custom exception types.
+- Initial release of `SecureHive.Throw.Generator`, a Roslyn incremental source generator packaged as an analyzer.
+- Generated guard-style helper methods on annotated exception classes:
+  - `ThrowIf`
+  - `ThrowIfNull`
+  - `ThrowIfNullOrEmpty`
+  - `ThrowIfNullOrWhiteSpace`
+  - `ThrowIfEqual`
+  - `ThrowIfNotEqual`
+  - `ThrowIfLessThan`
+  - `ThrowIfLessThanOrEqual`
+  - `ThrowIfGreaterThan`
+  - `ThrowIfGreaterThanOrEqual`
+  - `ThrowIfOutOfRange` for comparable values
+  - `ThrowIfOutOfRange` for enum values
+- Support for generated helpers on non-generic `partial` exception classes that expose a public parameterless, message, or message and inner-exception constructor.
+- Support for nested exception classes when all containing types are also `partial`.
+- Analyzer diagnostics for unsupported annotated types, including non-partial classes, non-exception classes, missing supported constructors, generic exception classes, and non-partial containing types.
+- Sample project demonstrating generated throw helpers with a custom `OrderValidationException`.
+- Unit test coverage for generated helper behavior.
