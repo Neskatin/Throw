@@ -7,11 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
-### Changed
-
-- Moved the repository to GitHub and the packages to GitHub Packages.
-
-## [1.0.0] - 2026-06-17
+## [1.0.0] - 2026-12-22
 
 ### Added
 
@@ -35,3 +31,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Analyzer diagnostics for unsupported annotated types, including non-partial classes, non-exception classes, missing supported constructors, generic exception classes, and non-partial containing types.
 - Sample project demonstrating generated throw helpers with a custom `OrderValidationException`.
 - Unit test coverage for generated helper behavior.
+
+### Changed
+
+- Moved the repository to GitHub and the packages to GitHub Packages.
+
+[Unreleased]: https://github.com/Neskatin/Throw/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Neskatin/Throw/releases/tag/v1.0.0
