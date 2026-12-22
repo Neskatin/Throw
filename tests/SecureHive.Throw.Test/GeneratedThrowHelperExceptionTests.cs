@@ -189,6 +189,65 @@ public sealed partial class GeneratedThrowHelperExceptionTests
         Assert.IsType<GeneratedThrowHelperException>(invalidEnumException);
     }
 
+    [Fact]
+    public void ThrowIf_ExceptionNestedInGenericType_ThrowsException()
+    {
+        // Arrange
+        const string Message = "The nested value is invalid.";
+
+        // Act
+        var exception = Record.Exception(() => GenericContainer<int, string>.NestedException.ThrowIf(true, Message));
+
+        // Assert
+        Assert.IsType<GenericContainer<int, string>.NestedException>(exception);
+        Assert.Equal(Message, exception.Message);
+    }
+
+    [Fact]
+    public void ThrowIf_ExceptionsNestedInTypesDifferingByArity_ThrowsMatchingException()
+    {
+        // Arrange
+        const string Message = "The nested value is invalid.";
+
+        // Act
+        var nonGenericException = Record.Exception(() => GenericContainer.NestedException.ThrowIf(true, Message));
+        var genericException = Record.Exception(() => GenericContainer<int, string>.NestedException.ThrowIf(true, Message));
+
+        // Assert
+        Assert.IsType<GenericContainer.NestedException>(nonGenericException);
+        Assert.IsType<GenericContainer<int, string>.NestedException>(genericException);
+    }
+
+    [Fact]
+    public void ThrowIf_NamespacesDifferingBySeparator_ThrowsMatchingException()
+    {
+        // Arrange
+        const string Message = "The value is invalid.";
+
+        // Act
+        var dottedException = Record.Exception(() => HintNames.A.B.ValidationException.ThrowIf(true, Message));
+        var underscoredException = Record.Exception(() => HintNames.A_B.ValidationException.ThrowIf(true, Message));
+
+        // Assert
+        Assert.IsType<HintNames.A.B.ValidationException>(dottedException);
+        Assert.IsType<HintNames.A_B.ValidationException>(underscoredException);
+    }
+
+    private static partial class GenericContainer
+    {
+        [GenerateThrowHelpers]
+        public sealed partial class NestedException(string message) : Exception(message);
+    }
+
+    // The type parameter named T matches the one used by the generated generic helpers.
+    private static partial class GenericContainer<T, TOther>
+        where T : struct
+        where TOther : class
+    {
+        [GenerateThrowHelpers]
+        public sealed partial class NestedException(string message) : Exception(message);
+    }
+
     [GenerateThrowHelpers]
     private sealed partial class GeneratedThrowHelperException(string? message, Exception? innerException) : Exception(message, innerException);
 
