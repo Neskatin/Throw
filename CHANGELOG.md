@@ -35,6 +35,3 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Changed
 
 - Moved the repository to GitHub and the packages to GitHub Packages.
-
-[Unreleased]: https://github.com/Neskatin/Throw/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Neskatin/Throw/releases/tag/v1.0.0
