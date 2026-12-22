@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/SecureHive.Throw/SecureHive.Throw.csproj"/>
+    <ProjectReference Include="../../src/SecureHive.Throw.Generator/SecureHive.Throw.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp"/>
+    <PackageReference Include="xunit.v3.assert"/>
+  </ItemGroup>
+
+</Project>

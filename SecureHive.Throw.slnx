@@ -31,8 +31,14 @@
   </Folder>
   <Folder Name="/src/">
     <File Path="src\Directory.Build.props" />
+    <Project Path="src/SecureHive.Throw.Generator/SecureHive.Throw.Generator.csproj" />
+    <Project Path="src/SecureHive.Throw/SecureHive.Throw.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/SecureHive.Throw.Sample/SecureHive.Throw.Sample.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <File Path="tests\Directory.Build.props" />
+    <Project Path="tests/SecureHive.Throw.Test/SecureHive.Throw.Test.csproj" />
   </Folder>
 </Solution>

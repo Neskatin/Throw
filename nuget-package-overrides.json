@@ -1,7 +1,19 @@
 [
   {
+    "Id": "Microsoft.NETCore.Platforms",
+    "Version": "1.1.0",
+    "License": "MIT",
+    "LicenseUrl": "https://github.com/dotnet/core-setup/blob/v1.1.0/LICENSE.TXT"
+  },
+  {
+    "Id": "NETStandard.Library",
+    "Version": "2.0.3",
+    "License": "MIT",
+    "LicenseUrl": "https://github.com/dotnet/standard/blob/master/LICENSE.TXT"
+  },
+  {
     "Id": "Microsoft.Testing.Extensions.CodeCoverage",
-    "Version": "18.6.2",
+    "Version": "18.12.0",
     "License": "MIT",
     "LicenseUrl": "https://github.com/microsoft/codecoverage/blob/main/LICENSE"
   }
