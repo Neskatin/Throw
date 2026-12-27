@@ -14,25 +14,19 @@ emits strongly typed static helper methods directly onto that partial class.
 
 ## Packages
 
-This repository contains two packages:
+`SecureHive.Throw` contains the `[GenerateThrowHelpers]` attribute used by your
+exception classes and the Roslyn source generator that emits the helper methods
+during compilation.
 
-| Package                      | Purpose                                                                         |
-|------------------------------|---------------------------------------------------------------------------------|
-| `SecureHive.Throw`           | Provides the `[GenerateThrowHelpers]` attribute used by your exception classes. |
-| `SecureHive.Throw.Generator` | Roslyn source generator that emits the helper methods during compilation.       |
-
-The generator targets `netstandard2.0` and is packaged as an analyzer.
+When upgrading from 1.0.0, remove the `SecureHive.Throw.Generator` package reference. The generator is now included in the main package, and the separate package no longer receives updates.
 
 ## Quick Start
 
-Reference `SecureHive.Throw` from the project that declares your exception
-type, then reference `SecureHive.Throw.Generator` as an analyzer in the same
-project.
+Reference `SecureHive.Throw` from the project that declares your exception type:
 
 ```xml
 <ItemGroup>
     <PackageReference Include="SecureHive.Throw"/>
-    <PackageReference Include="SecureHive.Throw.Generator" PrivateAssets="all"/>
 </ItemGroup>
 ```
 
