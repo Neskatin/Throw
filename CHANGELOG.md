@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-27
+
+### Added
+
+- `SecureHive.Throw` is now marked as compatible with trimming and Native AOT.
+
 ### Changed
 
+- **Breaking:** `SecureHive.Throw` now targets .NET 11 instead of .NET Standard 2.0.
 - `SecureHive.Throw` now includes the source generator, so a single package reference is enough.
 
 ### Removed
