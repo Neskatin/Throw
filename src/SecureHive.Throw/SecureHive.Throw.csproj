@@ -3,7 +3,17 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <Description>Provides the GenerateThrowHelpers attribute for generating strongly typed guard-style throw helper methods on custom exception types.</Description>
+    <Description>Roslyn source generator and GenerateThrowHelpers attribute that add strongly typed guard-style throw helper methods to custom exception types.</Description>
   </PropertyGroup>
+
+  <!-- Build-order reference only: the generator is shipped inside this package and must not run on this project. -->
+  <ItemGroup>
+    <ProjectReference Include="..\SecureHive.Throw.Generator\SecureHive.Throw.Generator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\SecureHive.Throw.Generator\bin\$(Configuration)\netstandard2.0\SecureHive.Throw.Generator.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+    <None Include="..\SecureHive.Throw.Generator\bin\$(Configuration)\netstandard2.0\SecureHive.Throw.Generator.pdb" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+  </ItemGroup>
 
 </Project>
